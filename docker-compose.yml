@@ -24,7 +24,7 @@ services:
       - default
     expose:
       - "3000"
-    working_dir: '/home/app/assurmoi'
+    working_dir: '/home/app'
   # SMTP server
   app-assurmoi-mailhog:
     image: mailhog/mailhog
