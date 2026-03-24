@@ -38,6 +38,8 @@ services:
     environment:
       MARIADB_ROOT_PASSWORD: root
       MARIADB_DATABASE: assurmoidb
+    ports:
+      - 3306:3306
     volumes:
       - './db-data:/var/lib/mysql:rw'
   # Database client

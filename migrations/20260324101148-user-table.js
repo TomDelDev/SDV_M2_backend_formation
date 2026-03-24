@@ -31,7 +31,7 @@ module.exports = {
       email: {
           type: Sequelize.STRING,
           allowNull: true
-      },
+      }
       //person_id: {
       //  type: Sequelize.INTEGER,
       //  allowNull: false,
