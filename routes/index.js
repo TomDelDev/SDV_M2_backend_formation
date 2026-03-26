@@ -1,8 +1,11 @@
 const userRoutes = require('./users')
+const authRoutes = require('./auth')
 
 function initRoutes(app) { //déclarations des routes
 
     app.use('/user', userRoutes)
+
+    app.use('/', authRoutes)
 
     app.get('/', (req, res, next) => {
         //middleware

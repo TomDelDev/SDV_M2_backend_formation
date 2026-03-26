@@ -1,6 +1,7 @@
 const express = require('express')
 const router = express.Router();
 const { validateUsername } = require('./../middlewares/users')
+const { validateAuthentication } = require('./../middlewares/auth')
 const {
     getAllUsers,
     getUser,
@@ -10,7 +11,7 @@ const {
 } = require('./../services/users')
 
 //POST
-router.post('/', validateUsername, createUser)  
+router.post('/', validateAuthentication, validateUsername, createUser)  
 
 //GET   
 router.get('/:id', getUser)

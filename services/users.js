@@ -1,5 +1,6 @@
 const { Op } = require('sequelize');
 const { User, dbInstance } = require('../models')
+const bcrypt = require('bcrypt')
 
 //GET
 const getAllUsers = async (req, res) => {
@@ -39,18 +40,16 @@ const getUser = async(req, res) => {
 const createUser = async (req, res) => {
     const transaction = await dbInstance.transaction();
     try {
-        const {username, password, firstname, lastname, email} = req.body
+        const {username, password} = req.body
+        const hashedpassword = await bcrypt.hash(password, process.env.BCRYPT_SALT);
         const user = await User.create({
             username,
-            password,
-            firstname,
-            lastname,
-            email
+            password: hashedpassword,
         }, { transaction })
 
         transaction.commit();
         return res.status(201).json({
-            user
+            user: user.clean()
         })
     } catch(err){
         transaction.rollback();
@@ -69,10 +68,7 @@ const updateUser = async (req, res) => {
         const user_id = req.params.id
         const status = await User.update({
             username,
-            password,
-            firstname,
-            lastname,
-            email
+            password
         }, { 
             where: { id : user_id},
             transaction 

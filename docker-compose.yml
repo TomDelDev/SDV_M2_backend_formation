@@ -39,7 +39,7 @@ services:
       MARIADB_ROOT_PASSWORD: root
       MARIADB_DATABASE: assurmoidb
     ports:
-      - 3306:3306
+      - 3307:3306
     volumes:
       - './db-data:/var/lib/mysql:rw'
   # Database client
@@ -47,4 +47,4 @@ services:
     image: adminer
     restart: always
     ports:
-      - 8080:8080
+      - 8081:8080
