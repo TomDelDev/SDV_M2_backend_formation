@@ -14,14 +14,14 @@ const {
 router.post('/', validateAuthentication, validateUsername, createUser)  
 
 //GET   
-router.get('/:id', getUser)
+router.get('/:id', validateAuthentication, getUser)
 
-router.get('/', getAllUsers)
+router.get('/', validateAuthentication, getAllUsers)
 
 //DELETE
-router.delete('/:id', deleteUser)
+router.delete('/:id', validateAuthentication, deleteUser)
 
 //PUT
-router.put('/:id', updateUser)
+router.put('/:id', validateAuthentication, updateUser)
 
 module.exports = router;

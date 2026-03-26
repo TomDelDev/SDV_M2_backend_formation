@@ -24,15 +24,15 @@ module.exports = {
           allowNull: false
         },
         token: {
-          type: DataTypes.STRING,
+          type: DataTypes.TEXT,
           allowNull: true
         },
-        role_id: {
-          type: Sequelize.INTEGER,
-          allowNull: true,
+        role_Type: {
+          type: Sequelize.STRING,
+          allowNull: false,
           references: {
             model: 'Role',
-            key: 'role_Id'
+            key: 'type'
           }
         },
         createdAt: {

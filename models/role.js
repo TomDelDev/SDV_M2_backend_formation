@@ -5,14 +5,14 @@ const Role = (dbInstance, DataTypes) => {
     class Role extends Model {
         static associate(models) {
             this.hasMany(models.User, {
-                foreignKey: 'role_Id',
+                foreignKey: 'role_Type',
                 as: 'User'
             });
         }
     }
       Role.init(
             {
-            role_Id: {
+            role_Type: {
                 type: DataTypes.INTEGER,
                 primaryKey: true,
                 autoIncrement: true,

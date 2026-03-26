@@ -8,7 +8,7 @@ module.exports = {
     
     try {
       await queryInterface.createTable('Role', {
-        role_Id: {
+        role_Type: {
           allowNull: false,
           autoIncrement: true,
           primaryKey: true,

@@ -1,6 +1,7 @@
 const { Op } = require('sequelize');
 const { User, dbInstance } = require('../models')
 const bcrypt = require('bcrypt')
+require('dotenv').config()
 
 //GET
 const getAllUsers = async (req, res) => {
@@ -15,19 +16,20 @@ const getAllUsers = async (req, res) => {
         }
     }
     const users = await User.findAll(queryParam);
+    const newusers = users.map((user) => user.clean()) 
     res.status(200).json({
-        users
+        users: newusers
     })
 }
 
 const getUser = async(req, res) => {
     const id = req.params.id
     const user = await User.findOne({
-        where: { id }
+        where: { user_Id: id }
     });
     if(user){
         res.status(200).json({
-            user
+            user: user.clean()
         })
     } else {
         res.status(404).json({
@@ -40,17 +42,15 @@ const getUser = async(req, res) => {
 const createUser = async (req, res) => {
     const transaction = await dbInstance.transaction();
     try {
-        const {username, password} = req.body
-        const hashedpassword = await bcrypt.hash(password, process.env.BCRYPT_SALT);
+        const { username, password, role_Type } = req.body
+        const hashedpassword = await bcrypt.hash(password, parseInt(process.env.BCRYPT_SALT) || 10);
         const user = await User.create({
             username,
             password: hashedpassword,
+            role_Type,
         }, { transaction })
-
         transaction.commit();
-        return res.status(201).json({
-            user: user.clean()
-        })
+        return res.status(201).json({ user: user.clean() })
     } catch(err){
         transaction.rollback();
         return res.status(400).json({
@@ -60,17 +60,19 @@ const createUser = async (req, res) => {
     }
 }
 
+
 //PUT
 const updateUser = async (req, res) => {
     const transaction = await dbInstance.transaction();
     try {
-        const {username, password, firstname, lastname, email} = req.body
+        const {username, password, role_Type} = req.body
         const user_id = req.params.id
         const status = await User.update({
             username,
-            password
+            password,
+            role_Type
         }, { 
-            where: { id : user_id},
+            where: { user_Id : user_id},
             transaction 
         })
 
@@ -94,7 +96,7 @@ const deleteUser = async (req, res) => {
     try {
         const user_id = req.params.id
         const status = await User.destroy({ 
-            where: { id : user_id},
+            where: { user_Id : user_id},
             transaction
         })
 

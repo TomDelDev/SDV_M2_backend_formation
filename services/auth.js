@@ -1,4 +1,4 @@
-const User = require("../models/user")
+const { User } = require("../models")
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 require('dotenv').config()
@@ -15,12 +15,13 @@ const login = async (req, res) => {
 
         if(!user) return res.status(404).json({ message: 'User not found' });
 
-        const isPasswordValid = await bcrypt(password, user.password);
+        const isPasswordValid = await bcrypt.compare(password, user.password);
         if(!isPasswordValid) return res.status(401).json({ message: 'Incorrect password' });
 
         const token = jwt.sign({ user: user.clean() }, process.env.SECRET_KEY, { expiresIn: '1h' })
 
         user.token = token
+        //console.log(user.token)
         user.save()
 
         return res.status(200).json({
@@ -28,7 +29,8 @@ const login = async (req, res) => {
         });
     } catch (error) {
         return res.status(400).json({
-            message: "Erreur on login"
+            message: "Erreur on login",
+            newError: error.message
         })
     }
 }

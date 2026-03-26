@@ -5,7 +5,7 @@ const User = (sequelize, DataTypes) => {
         static associate(models) {
             // Un utilisateur appartient à un rôle
             this.belongsTo(models.Role, {
-                foreignKey: 'role_Id',  // Correction: snake_case
+                foreignKey: 'role_Type',  // Correction: snake_case
                 as: 'Role'              // Correction: minuscule
             });
         }
@@ -33,15 +33,15 @@ const User = (sequelize, DataTypes) => {
                 allowNull: false
             },
             token: {
-                type: DataTypes.STRING,
+                type: DataTypes.TEXT,
                 allowNull: true
             },
-            role_id: { 
-                type: DataTypes.INTEGER,
-                allowNull: true,
+            role_Type: { 
+                type: DataTypes.STRING,
+                allowNull: false,
                 references: {
                     model: 'Role',
-                    key: 'role_Id'
+                    key: 'type'
                 }
             }
         },
