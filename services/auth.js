@@ -1,6 +1,7 @@
 const { User } = require("../models")
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
+const { mail } = require("../utils/mailer")
 require('dotenv').config()
 
 const login = async (req, res) => {
@@ -23,6 +24,14 @@ const login = async (req, res) => {
         user.token = token
         //console.log(user.token)
         user.save()
+
+        const mailStatus = await mail(
+            `${user.username} <${user.email}>`,
+            'Notification de connexion',
+            `Bonjour ${user.username}, une nouvelle connexion à votre compte à été enregistrée`,
+            `<h2>Bonjour ${user.username} !</h2><br><p>Une nouvelle connexion à votre compte a été enregistrée.`
+        );
+        if(mailStatus !== true) console.log('Login notification not send')
 
         return res.status(200).json({
             token,

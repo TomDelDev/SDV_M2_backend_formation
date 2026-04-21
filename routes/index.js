@@ -1,9 +1,12 @@
 const userRoutes = require('./users')
+const roleRoutes = require('./roles')
 const authRoutes = require('./auth')
 
 function initRoutes(app) { //déclarations des routes
 
     app.use('/user', userRoutes)
+
+    app.use('/role', roleRoutes)
 
     app.use('/', authRoutes)
 

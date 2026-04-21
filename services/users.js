@@ -9,7 +9,7 @@ const getAllUsers = async (req, res) => {
     if(req.query?.search){
         queryParam = {
             where: {
-                firstname : {
+                username : {
                     [Op.like]: `%${req.query.search}%`
                 }
             }
@@ -42,11 +42,12 @@ const getUser = async(req, res) => {
 const createUser = async (req, res) => {
     const transaction = await dbInstance.transaction();
     try {
-        const { username, password, role_Type } = req.body
+        const { username, password, email, role_Type } = req.body
         const hashedpassword = await bcrypt.hash(password, parseInt(process.env.BCRYPT_SALT) || 10);
         const user = await User.create({
             username,
             password: hashedpassword,
+            email,
             role_Type,
         }, { transaction })
         transaction.commit();
@@ -61,34 +62,43 @@ const createUser = async (req, res) => {
 }
 
 
-//PUT
+// PUT
 const updateUser = async (req, res) => {
     const transaction = await dbInstance.transaction();
     try {
-        const {username, password, role_Type} = req.body
-        const user_id = req.params.id
-        const status = await User.update({
-            username,
-            password,
-            role_Type
-        }, { 
-            where: { user_Id : user_id},
-            transaction 
-        })
+        const { username, password, email, role_Type } = req.body;
+        const user_id = req.params.id;
 
-        transaction.commit();    
+        // Construire l'objet uniquement avec les champs fournis
+        const fieldsToUpdate = {};
+        if (username)   fieldsToUpdate.username  = username;
+        if (email)      fieldsToUpdate.email      = email;
+        if (role_Type)  fieldsToUpdate.role_Type  = role_Type;
+        if (password) {
+            fieldsToUpdate.password = await bcrypt.hash(
+                password,
+                parseInt(process.env.BCRYPT_SALT) || 10
+            );
+        }
+
+        const status = await User.update(fieldsToUpdate, {
+            where: { user_Id: user_id },
+            transaction
+        });
+
+        await transaction.commit();
         return res.status(200).json({
-            message: "successfuly updated",
+            message: "Successfully updated",
             status: status
-        })
-    } catch(err){
-        transaction.rollback();
+        });
+    } catch (err) {
+        await transaction.rollback();
         return res.status(400).json({
             message: "Error on user update",
             stacktrace: err.errors
-        })
+        });
     }
-}
+};
 
 //DELETE
 const deleteUser = async (req, res) => {

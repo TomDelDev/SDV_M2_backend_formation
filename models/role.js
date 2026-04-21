@@ -9,6 +9,15 @@ const Role = (dbInstance, DataTypes) => {
                 as: 'User'
             });
         }
+
+        clean() {
+            return {
+                role_Type: this.role_Type,
+                nom: this.nom,
+                description: this.description,
+                type: this.type
+            };
+        }
     }
       Role.init(
             {
@@ -23,7 +32,7 @@ const Role = (dbInstance, DataTypes) => {
                 allowNull: false,
                 unique: true
             },
-            designation: {
+            description: {
                 type: DataTypes.STRING,
                 allowNull: false
             },

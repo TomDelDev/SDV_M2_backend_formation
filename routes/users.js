@@ -18,10 +18,10 @@ router.get('/:id', validateAuthentication, getUser)
 
 router.get('/', validateAuthentication, getAllUsers)
 
-//DELETE
-router.delete('/:id', validateAuthentication, deleteUser)
-
 //PUT
 router.put('/:id', validateAuthentication, updateUser)
+
+//DELETE
+router.delete('/:id', validateAuthentication, deleteUser)
 
 module.exports = router;
